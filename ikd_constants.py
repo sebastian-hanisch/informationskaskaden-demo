@@ -68,7 +68,7 @@ PRESET_HELP = {
     "Preis folgt der Meinung": "Die Schwelle ist die öffentliche Chance: jeder übernimmt genau bei Signal h, jede Handlung verrät das Signal. Die Handlung jedes Betriebs ist richtig mit 70,0 %, ein Beobachter aller 40 Handlungen "
                                "liegt bei 99,6 % (fester Preis: 84,5 %).",
     "Nur Nachbarn sehen": "Ansicht „Kleine Gruppe“: 16 Betriebe im Ring, zufällige Reihenfolge, 8 Strukturen, Güte 0,7. Der letzte Betrieb liegt bei 78,4 % (alle Vorgänger sichtbar: 84,4 %, keine Beobachtung: 70,0 %); "
-                          "die letzten fünf handeln in 0,3 % der Welten alle falsch (alle Vorgänger: 15,5 %).",
+                          "die letzten fünf handeln in 0,3 % der Welten alle falsch (Stichprobe von 8 Strukturen, mit mehr Strukturen eher 0,4 %; alle Vorgänger: 15,5 %).",
     "Gute Berater": "Ansicht „Kleine Gruppe“: 10 Betriebe, 20 % gute mit Güte 0,9, die übrigen mit Güte 0,6. Der 10. Betrieb liegt bei 86,9 % gegen 68,7 % ohne gute Betriebe.",
     "Konformität": "Ansicht „Kleine Gruppe“: 14 Betriebe, κ = 0,1 bei Kosten ½. Jeder Betrieb folgt dem ersten und ist nur richtig mit 70,0 % (ohne Prämie liegt der letzte bei 84,4 %). Eine Messerkante, siehe Reiter 8.",
 }

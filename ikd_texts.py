@@ -18,7 +18,7 @@ Die **öffentliche Chance** o = P(gut) / P(schlecht) ändert sich nur durch Hand
 er **übernimmt**, wenn das Ergebnis über der Schwelle k = c / (1 − c) liegt (Kosten c, Gewinn 1 − c im guten, Verlust c im schlechten Fall).
 
 1. Bei Kosten ½ und Vorwissen ½ folgen **die ersten beiden Betriebe ihrem Signal**: nach einer Handlung steht die Chance bei r oder 1/r, ein Gegensignal bringt sie genau auf die Schwelle (Gleichstand).
-2. Haben **zwei Vorgänger gleich gehandelt**, liegt die Chance bei r² oder 1/r², und auch ein Gegensignal bringt sie nur auf r oder 1/r, nicht über die Schwelle. Der dritte Betrieb handelt **in jedem Fall wie die beiden**,
+2. Haben **die ersten beiden Betriebe gleich gehandelt** (allgemein: sobald zwei Signale mehr für die eine als für die andere Seite gesprochen haben), liegt die Chance bei r² oder 1/r², und auch ein Gegensignal bringt sie nur auf r oder 1/r, nicht über die Schwelle. Der dritte Betrieb handelt **in jedem Fall wie die beiden**,
    seine Handlung enthält keine Information, die öffentliche Chance steht still: das ist die **Kaskade**, und alle weiteren Betriebe tun dasselbe.
 3. Bei **Gleichstand** (die Chance liegt genau auf der Schwelle) entscheidet eine Regel: eigenes Signal, Münze, ablehnen oder übernehmen. Sie ist eine Konvention und verschiebt die Zahlen stark (Reiter 3).
 4. Die Kaskade ist **zerbrechlich**: ein einziger öffentlicher Hinweis genügender Güte beendet sie (Reiter 4).
