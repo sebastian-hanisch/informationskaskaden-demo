@@ -1,7 +1,6 @@
 # Informationskaskaden: folgen, was die Vorgänger getan haben – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-informationskaskaden-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-informationskaskaden-demo.streamlit.app/)**
 
 Achtes Stück der Reihe **Koordinationsspiele** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“ (die Reihe hatte bisher sieben Stücke; dieses ist zusätzlich aus dem Märkte-Plan herübergenommen). Vehikel: **Betriebe, die nacheinander** wählen, ob sie das neue Format **A** am Hub bündeln (übernehmen) oder beim alten **B** bleiben, und dabei **sehen, was ihre Vorgänger gewählt haben**, nicht warum. Jeder hat einen privaten Probelauf (Signal) der Güte q; Übernehmen bringt im guten Fall den Gewinn 1 − c, im schlechten den Verlust c, Ablehnen 0. Die Demo rechnet das Lehrbuchmodell der **Informationskaskade** (Bikhchandani, Hirshleifer, Welch 1992; Banerjee 1992) auf drei Wegen, **Kette in Brüchen, Aufzählung aller Signalfolgen und Simulation**, und fragt, wann Betriebe der Menge statt ihrem Signal folgen, wie viel Information der Vielen dabei verloren geht und was eine falsche Herde beendet.
 
@@ -335,4 +334,4 @@ Gebaut mit Streamlit, Plotly, NumPy und fpdf2.
 
 ---
 
-Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zu den Demos: [Interaktive Demos](https://sebastianhanisch.net/demos.html).
+Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zur Reihe: [Koordinationsspiele: von Gleichwahl bis Kaskade](https://sebastianhanisch.net/konzepte-koordinationsspiele.html).
