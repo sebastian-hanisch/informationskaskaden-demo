@@ -64,7 +64,7 @@ PRESET_HELP = {
     "Zwei Gleiche entscheiden": "Nur 6 Betriebe. Die ersten beiden folgen ihrem Signal; haben sie gleich gehandelt, handelt der dritte in jedem Fall wie sie (Richtigkeit des 3. Betriebs 78,4 %). Im Mittel nutzen 3,19 der 6 Betriebe ihr Signal.",
     "Teures Format": "Kosten 0,6 statt ½: der Fehler kippt. Die Kaskade zum Ablehnen eines guten Formats steht in 38,0 % der Welten (bei Kosten ½: 15,5 %), die zum Übernehmen eines schlechten in 11,4 %.",
     "Hinweis von außen": "Ein allen bekannter Hinweis der Güte 0,8 vor Betrieb 11; er kann auch falsch liegen (die Welt zeigt ihn mit Richtung). Unbedingt liegt der 40. Betrieb mit Hinweis bei 90,1 % statt 84,5 % ohne. "
-                         "Reiter 4 zeigt, ab welcher Güte ein Hinweis eine falsche Kaskade beendet.",
+                         "Reiter 4 zeigt, ab welcher Güte ein Hinweis gegen die Richtung einer falschen Kaskade sie beendet.",
     "Preis folgt der Meinung": "Die Schwelle ist die öffentliche Chance: jeder übernimmt genau bei Signal h, jede Handlung verrät das Signal. Die Handlung jedes Betriebs ist richtig mit 70,0 %, ein Beobachter aller 40 Handlungen "
                                "liegt bei 99,6 % (fester Preis: 84,5 %).",
     "Nur Nachbarn sehen": "Ansicht „Kleine Gruppe“: 16 Betriebe im Ring, zufällige Reihenfolge, 8 Strukturen, Güte 0,7. Der letzte Betrieb liegt bei 78,4 % (alle Vorgänger sichtbar: 84,4 %, keine Beobachtung: 70,0 %); "

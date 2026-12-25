@@ -21,7 +21,7 @@ er **übernimmt**, wenn das Ergebnis über der Schwelle k = c / (1 − c) liegt 
 2. Haben **die ersten beiden Betriebe gleich gehandelt** (allgemein: sobald zwei Signale mehr für die eine als für die andere Seite gesprochen haben), liegt die Chance bei r² oder 1/r², und auch ein Gegensignal bringt sie nur auf r oder 1/r, nicht über die Schwelle. Der dritte Betrieb handelt **in jedem Fall wie die beiden**,
    seine Handlung enthält keine Information, die öffentliche Chance steht still: das ist die **Kaskade**, und alle weiteren Betriebe tun dasselbe.
 3. Bei **Gleichstand** (die Chance liegt genau auf der Schwelle) entscheidet eine Regel: eigenes Signal, Münze, ablehnen oder übernehmen. Sie ist eine Konvention und verschiebt die Zahlen stark (Reiter 3).
-4. Die Kaskade ist **zerbrechlich**: ein einziger öffentlicher Hinweis genügender Güte beendet sie (Reiter 4).
+4. Die Kaskade ist **zerbrechlich**: ein einziger öffentlicher Hinweis **gegen** ihre Richtung beendet sie, wenn er mindestens so gut ist wie ein privates Signal (bei Kosten ½, Vorwissen ½ und Gleichstand „eigenes Signal“; noch bessere Hinweise lösen eine neue Kaskade aus, ein bestätigender Hinweis verfestigt die alte, Reiter 4).
 """
 
 CONTROLS_TABLE = """
@@ -40,7 +40,7 @@ CONTROLS_TABLE = """
 
 RELATED = """
 - `vorabsignale-demo` (Stück 7 der Reihe): Worte vor dem Spiel, kostenlos und ohne Bindung. Hier tragen **Taten** Information, weil man sie beobachtet.
-- `konventionswechsel-demo`: wie lange es dauert, eine Konvention durch Fehler zu verlassen. Hier genügt **ein öffentlicher Hinweis**; die Zeitskalen beider Stücke sind **nicht** gemessen verglichen.
+- `konventionswechsel-demo`: wie lange es dauert, eine Konvention durch Fehler zu verlassen. Hier kann schon **ein öffentlicher Hinweis gegen die Richtung der Kaskade** genügen; die Zeitskalen beider Stücke sind **nicht** gemessen verglichen.
 - `kaskaden-demo`: gleiches Wort, anderes Thema (lastbasierte Ausfälle und Ansteckung auf Netzen). Hier geht es um Information und Entscheidung.
 - `mehrheitsurteil-demo`: die Mehrheit **unabhängiger** Gutachter, also derselbe Signalgehalt ohne Beobachten. Reiter 2 rechnet beide Wege nebeneinander.
 - `meinungsbildung-demo`: naives Mitteln statt Schluss auf fremde Information; das Stück hier ist die rationale Gegenseite (Modellannahme), nachgebaut wird das naive Lernen nicht.
@@ -49,16 +49,16 @@ RELATED = """
 ASSUMPTIONS_MARKDOWN = """
 **Annahmen**
 - Zwei Zustände (Format gut oder schlecht), **binäre Signale** gleicher Güte q (Ausnahme: Reiter 7 mit zwei Güten), jede Handlung sichtbar, die Gründe nicht. Alle Betriebe sind **Bayes-Akteure** mit bekannter Güte der anderen: eine Modellannahme.
-- Das Gleichgewicht ist je Gleichstandsregel eindeutig und folgt durch Vorwärtsinduktion. **Die Gleichstandsregel ist eine Konvention**, die in der Literatur nicht einheitlich ist; die Originalregel der Quelle ist hier nicht im Volltext geprüft.
+- Das Gleichgewicht ist je Gleichstandsregel eindeutig und folgt durch Vorwärtsinduktion. **Die Gleichstandsregel ist eine Konvention**, die in der Literatur verschieden gesetzt wird: Easley und Kleinberg (2010, Kap. 16) lassen dem eigenen Signal folgen, die Übersicht von Bikhchandani u. a. (2021, Abschnitt 2.2) wirft eine Münze.
 - Die Schwellen des Hinweises in Reiter 4 (qp = q bis qp = q³ / (q³ + (1 − q)³)) gelten für Kosten ½, Vorwissen ½ und Gleichstand „eigenes Signal“.
 - Der Preis in Reiter 5 ist die öffentliche Chance selbst (stilisiert), nicht ein Marktpreis.
 
 **Grenzen**
 - Kein Rauschen: zufällige Handlungsfehler würden Kaskaden umkehrbar machen (**offen**, nicht gemessen); Verbindung zur Wechselzeit in `konventionswechsel-demo` nicht gemessen.
 - **Naives Lernen** (Zählen der Nachbarn statt Bayes im Netz) und **stetige Signale** (unbeschränkte private Überzeugungen) sind nicht umgesetzt (**offen**); Netze mit **n > 20** auch nicht (die Aufzählung wächst mit 2ⁿ, live bis n = 16, vorgerechnet bis n = 20).
-- Die Netzbefunde gelten für **eine Modellklasse** (binäre Signale fester Güte, Gleichstand „eigenes Signal“, Kosten ½, Vorwissen ½, Reihenfolge der Entscheidung zufällig) und für n ≤ 20. Die Plateaus im Ring sind mit der Literatur zu beschränkten Überzeugungen verträglich (laut Abstract), belegen sie aber nicht.
+- Die Netzbefunde gelten für **eine Modellklasse** (binäre Signale fester Güte, Gleichstand „eigenes Signal“, Kosten ½, Vorwissen ½, Reihenfolge der Entscheidung zufällig) und für n ≤ 20. Die Literatur zum Lernen im Grenzwert in Netzen (Übersicht von Bikhchandani u. a. 2021, Abschnitt 11.2) betrifft unendlich lange Folgen und belegt die Plateaus im Ring bei n ≤ 20 nicht.
 - Reiter 8 ist eine **Messerkante**: bei Kosten ½ steht jeder Betrieb nach einer Handlung genau auf der Schwelle, und das Ergebnis gilt für diese eine Form der Prämie.
-- Literatur nur laut Abstract oder Auszug gelesen, nicht im Volltext geprüft; keine Literaturzahl wird behauptet.
+- Gelesen sind Easley und Kleinberg (2010, Kap. 16) und die Übersicht von Bikhchandani u. a. (2021) in den einschlägigen Abschnitten; die übrige Literatur wird nur nach diesen beiden zitiert. Alle Zahlen sind eigene Rechnung.
 
 **Bekannte Probleme und Unsicherheiten**
 - Die Münze als Gleichstandsregel rechnen Kette und Simulation, die Aufzählung nicht: in der Ansicht „Kleine Gruppe“ gilt dann das eigene Signal (die App sagt es).
@@ -83,15 +83,14 @@ $o'=o\cdot P(a\mid H)/P(a\mid L)$ mit $P(a=1\mid H)=q\,\pi_h+(1-q)\,\pi_l$ und $
 Bei Kosten $\tfrac12$ und Vorwissen $\tfrac12$ sind die Ränder $\pm 2$, und
 $$P(\text{falsche Kaskade}\mid H)=\frac{(1-q)^2}{q^2+(1-q)^2},\qquad \text{Deckel der Richtigkeit}=\frac{q^2}{q^2+(1-q)^2}.$$
 
-**Hinweis.** Ein öffentlicher Hinweis der Güte $q_p$ multipliziert die Chance mit $r_p^{\pm1}$, $r_p=q_p/(1-q_p)$. In einer falschen Kaskade ($o=r^{-2}$) sind die Betriebe wieder informativ für $r\le r_p\le r^3$,
-also $q\le q_p\le q^3/(q^3+(1-q)^3)$; darüber entsteht eine neue Kaskade in die Richtung des Hinweises.
+**Hinweis.** Ein öffentlicher Hinweis der Güte $q_p$ multipliziert die Chance mit $r_p^{\pm1}$, $r_p=q_p/(1-q_p)$. In einer falschen Kaskade ($o=r^{-2}$) macht ein Hinweis **gegen** ihre Richtung die Betriebe wieder informativ für $r\le r_p\le r^3$,
+also $q\le q_p\le q^3/(q^3+(1-q)^3)$; darüber entsteht eine neue Kaskade in die Richtung des Hinweises. Ein Hinweis in Richtung der Kaskade beendet sie nicht.
 
 **Preis folgt der Meinung.** Schwelle $=o$: jeder übernimmt genau bei Signal h, die Handlung verrät das Signal, ein Beobachter nach $k$ Handlungen kennt $k$ Signale (Mehrheit der $k$ Signale).
 
 **Mehrheit unabhängiger Signale.** $\sum_{j>n/2}\binom{n}{j}q^j(1-q)^{n-j}$ (bei Gleichstand halb).
 
-**Literatur (nur laut Abstract oder Auszug gelesen, nicht im Volltext geprüft).** Bikhchandani, Hirshleifer, Welch, Journal of Political Economy 100(5), 1992, S. 992–1026;
-Banerjee, Quarterly Journal of Economics 107(3), 1992, S. 797–817; Anderson, Holt, American Economic Review 87(5), 1997, S. 847–862 (Laborexperiment); Çelen, Kariv, Games and Economic Behavior 47, 2004 (Beobachten des unmittelbaren Vorgängers);
-Acemoglu, Dahleh, Lobel, Ozdaglar, Review of Economic Studies 78, 2011, S. 1201–1236 (Lernen in Netzen); Avery, Zemsky, American Economic Review 88(4), 1998, S. 724–748 (Preise und Herdenverhalten). Modell, Kernformel und die Aussage „Kaskade nach zwei gleichen Handlungen“ sind Lehrbuchstoff;
-Zahlen und Befunde dieser Demo sind eigene Rechnung.
+**Literatur.** Gelesen: D. Easley, J. Kleinberg (2010), *Networks, Crowds, and Markets*, Kap. 16; S. Bikhchandani, D. Hirshleifer, O. Tamuz, I. Welch (2021), *Information Cascades and Social Learning*, arXiv:2105.11044 (einschlägige Abschnitte).
+Nach diesen beiden zitiert: Bikhchandani, Hirshleifer, Welch, Journal of Political Economy 100(5), 1992, S. 992–1026; Banerjee, Quarterly Journal of Economics 107(3), 1992, S. 797–817; Anderson und Holt (Urnenversuch); Çelen und Kariv (Beobachten nur des Vorgängers, anderes Modell);
+Acemoglu u. a. (2011, Lernen in Netzen); Avery und Zemsky (Preise und Herdenverhalten). Dass nach zwei gleichen Handlungen die Kaskade beginnt, steht so bei Easley und Kleinberg; Zahlen und Befunde dieser Demo sind eigene Rechnung.
 """

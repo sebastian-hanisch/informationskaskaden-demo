@@ -307,7 +307,7 @@ with tabs[2]:
 
 with tabs[3]:
     st.subheader("🔬 Experiment E4: Wie stark muss ein Hinweis von außen sein?")
-    st.caption(f"Erwartung: Ein allen bekannter Hinweis beendet eine falsche Kaskade. Befund: bedingt auf eine falsche Kaskade nach {V.HINT_T0} Betrieben im guten Fall, Richtigkeit des 1., 5. und 30. Betriebs danach; "
+    st.caption(f"Erwartung: Ein allen bekannter Hinweis gegen die Richtung einer falschen Kaskade beendet sie, wenn er gut genug ist. Befund: bedingt auf eine falsche Kaskade nach {V.HINT_T0} Betrieben im guten Fall, Richtigkeit des 1., 5. und 30. Betriebs danach; "
                "Güte q aus der Seitenleiste, Kosten ½, Vorwissen ½, Gleichstand eigenes Signal. Die letzte Spalte ist unbedingt (beide Zustände, Hinweis vor Betrieb 11): dort sieht man, dass auch die Nullen der Spalten davor kein toter Zweig sind.")
     d4 = _e4(settings.q)
     table(V.e4_table(d4))

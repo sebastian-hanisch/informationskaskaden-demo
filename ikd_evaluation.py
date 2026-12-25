@@ -301,7 +301,7 @@ def verdict_e3(tie_rows: list[dict]) -> tuple[str, str]:
     hi = max(tie_rows, key=lambda r: r["false_H"])
     return "warning", (f"Die Gleichstandsregel verschiebt die falsche Kaskade bei gutem Format von {pct(lo['false_H'], 2)} („{lo['tie']}“) bis {pct(hi['false_H'], 2)} („{hi['tie']}“) "
                        f"und die informativen Betriebe von {de(min(r['informative'] for r in tie_rows), 2)} bis {de(max(r['informative'] for r in tie_rows), 2)}; die Aussage hängt an einer Konvention, "
-                       f"die in der Literatur nicht einheitlich ist (die Originalregel von Bikhchandani, Hirshleifer und Welch ist hier nicht im Volltext geprüft).")
+                       f"die in der Literatur verschieden gesetzt wird (Easley und Kleinberg: eigenes Signal; die Übersicht von Bikhchandani u. a. 2021: Münze).")
 
 
 def verdict_e3_cost(cost_rows: list[dict], weak_rows: list[dict]) -> tuple[str, str]:
@@ -362,7 +362,7 @@ def verdict_e4(data: dict) -> tuple[str, str]:
     weak_zero = sum(all(v == 0.0 for v in r["picks"]) for r in weak)
     uncond_worse = sum(r["uncond"] < data["base40"] - 1e-12 for r in rows)
     return "info", (f"Bedingt auf eine falsche Kaskade nach {HINT_T0} Betrieben (Masse {pct(data['mass'], 1)} der Welten mit gutem Format) wirkt ein Hinweis erst ab der Güte qp = q = {de(data['lo'], 2)}: "
-                    f"{len(weak)} Hinweise darunter lassen die Richtigkeit bei Null ({weak_zero} von {len(weak)} Zeilen an allen drei Stellen), {len(end)} beenden die Kaskade, {len(new)} oberhalb von qp = {de(data['hi'], 3)} "
+                    f"{len(weak)} Hinweise darunter lassen die Richtigkeit bei Null ({weak_zero} von {len(weak)} Zeilen an allen drei Stellen), {len(end)} beenden die Kaskade, wenn sie gegen ihre Richtung zeigen, {len(new)} oberhalb von qp = {de(data['hi'], 3)} "
                     f"setzen eine neue Kaskade in die Richtung des Hinweises. Unbedingt (beide Zustände, Betrieb 40) ist die Richtigkeit mit Hinweis in {uncond_worse} von {len(rows)} Zeilen kleiner als ohne ({pct(data['base40'], 2)}): "
                     f"ein schwacher Hinweis ist nicht neutral, er liegt auch falsch.")
 
