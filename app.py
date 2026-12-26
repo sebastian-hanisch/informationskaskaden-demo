@@ -123,6 +123,17 @@ with st.container(key="kopf"):
     st.title("🧩 Informationskaskaden: folgen, was die Vorgänger getan haben")
 st.markdown(T.INTRO)
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/informationskaskaden-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Betriebe entscheiden nacheinander, ob sie eine neue Arbeitsweise übernehmen. Jeder hat einen eigenen Probelauf, der öfter richtig als falsch liegt, und sieht, was die Vorgänger getan haben, nicht warum. Im Grundfall gilt: Haben die ersten beiden gleich gewählt, wiegt das schwerer als jeder spätere Probelauf. Alle Folgenden machen es nach, und ihre Wahl verrät nichts Neues mehr. Das heißt **Informationskaskade**. Sie kann in die falsche Richtung gehen und bleibt trotzdem bestehen, obwohl jeder vernünftig handelt. Ein Hinweis gegen die gemeinsame Richtung, den alle sehen und der mindestens so verlässlich ist wie ein Probelauf, kann sie aufbrechen. Die Demo zeigt, wie oft das geschieht, was dabei verloren geht und was sich ändert, wenn man weniger voneinander sieht. Es ist ein Lehrbuchmodell mit angenommenen Zahlen, keine Aussage über echte Betriebe.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/informationskaskaden-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("Kaskade in einem Absatz", expanded=True):
     st.markdown(T.CASCADE_EXPLAINER)
 
@@ -392,6 +403,23 @@ st.markdown(T.ASSUMPTIONS_MARKDOWN)
 
 st.markdown("---")
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/informationskaskaden-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind die Güte $q$ des privaten Signals, die Kosten $c$, das Vorwissen $p_H$ und die Gleichstandsregel. Gesucht sind die Handlung jedes Betriebs und die Wahrscheinlichkeit, dass er richtig handelt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $q$ | Wie oft der private Probelauf (Signal) stimmt |
+| $r$ | Gewicht eines Signals, $q/(1-q)$ |
+| $o$ | öffentliche Chance: Wahrscheinlichkeit für gut geteilt durch die für schlecht, nur aus beobachteten Handlungen |
+| $k$ | Schwelle $c/(1-c)$: übernehmen, wenn die eigene Chance darüber liegt |
+| $d$ | Signale für gut minus Signale für schlecht unter den Betrieben, deren Handlung noch etwas verrät |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/informationskaskaden-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(T.MATH_MARKDOWN)
 
 st.markdown("---")
